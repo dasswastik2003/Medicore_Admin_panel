@@ -1,0 +1,752 @@
+/* ─── fonts ─────────────────────────────────────────────────── */
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap");
+
+/* ─── tokens ─────────────────────────────────────────────────── */
+:root {
+  --cream: #faf7f2;
+  --beige: #f0eae0;
+  --beige2: #e8dfd0;
+  --beige3: #d9ccba;
+  --espresso: #2e1f13;
+  --accent: #a0522d;
+  --accent2: #c8763a;
+  --green: #4a7c59;
+  --green-l: #e8f2ec;
+  --red: #b85c5c;
+  --red-l: rgba(184, 92, 92, 0.1);
+  --border: #e0d5c5;
+  --border2: #cfc0a8;
+  --text: #2e1f13;
+  --text2: #7c6248;
+  --text3: #b0967a;
+  --blue: #3b6ea5;
+  --blue-l: #eef3fb;
+  --amber: #b07d2a;
+  --amber-l: #fdf5e6;
+}
+
+/* ─── page wrapper ───────────────────────────────────────────── */
+.wrapper {
+  background: var(--cream);
+  min-height: 100vh;
+  padding-bottom: 40px;
+  font-family: "DM Sans", sans-serif;
+}
+
+/* ─── topbar ─────────────────────────────────────────────────── */
+.topbar {
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+  padding: 20px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.topbarLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.topbarTitle {
+  font-family: "Cormorant Garamond", serif !important;
+  font-weight: 700 !important;
+  font-size: 26px !important;
+  color: var(--espresso) !important;
+  letter-spacing: -0.3px;
+  line-height: 1 !important;
+}
+
+.topbarSub {
+  color: var(--text3);
+  font-size: 12px;
+  margin: 0;
+}
+
+.topbarRight {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.liveDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 7px var(--green);
+  display: inline-block;
+}
+
+.livePill {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent);
+  background: #fdf0e6;
+  border: 1px solid #e8c9a8;
+  border-radius: 20px;
+  padding: 4px 14px;
+}
+
+/* ─── inner ──────────────────────────────────────────────────── */
+.inner {
+  padding: 28px 32px;
+}
+
+/* ─── stat cards ─────────────────────────────────────────────── */
+.stats {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.statCard {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px 22px;
+  flex: 1;
+  min-width: 180px;
+  position: relative;
+  overflow: hidden;
+}
+
+.statCard::after {
+  content: "";
+  position: absolute;
+  bottom: -20px;
+  right: -20px;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  opacity: 0.08;
+}
+
+.statCard.orange::after {
+  background: var(--accent2);
+}
+.statCard.blue::after {
+  background: var(--blue);
+}
+.statCard.green::after {
+  background: var(--green);
+}
+
+.statTopBar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  border-radius: 14px 14px 0 0;
+}
+
+.statTopBar.orange {
+  background: linear-gradient(90deg, #c8763a, #a0522d);
+}
+.statTopBar.blue {
+  background: linear-gradient(90deg, #3b6ea5, #60a5fa);
+}
+.statTopBar.green {
+  background: linear-gradient(90deg, #4a7c59, #6ebf87);
+}
+
+.statIcon {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  margin-bottom: 10px;
+}
+
+.statIcon.orange {
+  background: #fdf0e6;
+}
+.statIcon.blue {
+  background: var(--blue-l);
+}
+.statIcon.green {
+  background: var(--green-l);
+}
+
+.statLabel {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text3);
+  margin: 0 0 6px;
+}
+
+.statValue {
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 700;
+  font-size: 32px;
+  color: var(--espresso);
+  margin: 0 0 8px;
+  line-height: 1;
+}
+
+.statTag {
+  font-size: 10px;
+  font-weight: 600;
+  border-radius: 20px;
+  padding: 3px 10px;
+  display: inline-block;
+}
+
+.statTag.orange {
+  color: var(--accent);
+  background: #fdf0e6;
+}
+.statTag.blue {
+  color: var(--blue);
+  background: var(--blue-l);
+}
+.statTag.green {
+  color: var(--green);
+  background: var(--green-l);
+}
+
+/* ─── section card ───────────────────────────────────────────── */
+.section {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--border);
+  background: var(--beige);
+}
+
+/* header with inline search */
+.sectionHeaderRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border);
+  background: var(--beige);
+  flex-wrap: nowrap;
+}
+
+.sectionTitle {
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--espresso);
+  margin: 0;
+  letter-spacing: -0.2px;
+  flex-shrink: 0;
+}
+
+.seeAll {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+  background: #fdf0e6;
+  border: 1px solid #e8c9a8;
+  border-radius: 20px;
+  padding: 4px 14px;
+  cursor: pointer;
+  transition: background 0.15s;
+  text-decoration: none;
+}
+
+.seeAll:hover {
+  background: #fae4d0;
+}
+
+/* ─── inline header search ───────────────────────────────────── */
+.headerSearch {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: #fff;
+  border: 1px solid var(--border2);
+  border-radius: 9px;
+  padding: 5px 10px;
+  max-width: 200px;
+  transition: border-color 0.15s;
+}
+
+.headerSearch:focus-within {
+  border-color: var(--accent2);
+}
+
+.headerSearch input {
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 12px;
+  font-family: "DM Sans", sans-serif;
+  color: var(--text);
+  width: 100%;
+}
+
+.headerSearch input::placeholder {
+  color: var(--text3);
+}
+
+/* ─── see more bar ───────────────────────────────────────────── */
+.seeMoreBar {
+  padding: 10px 16px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--text3);
+  background: var(--beige);
+  font-family: "DM Sans", sans-serif;
+}
+
+/* ─── DEPARTMENT CARDS GRID ──────────────────────────────────── */
+.deptGrid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  padding: 16px 20px;
+}
+
+@media (max-width: 1100px) {
+  .deptGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-width: 720px) {
+  .deptGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.deptCard {
+  border-radius: 13px;
+  padding: 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition:
+    transform 0.18s,
+    box-shadow 0.18s;
+  cursor: default;
+}
+
+.deptCard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(46, 31, 19, 0.1);
+}
+
+.deptCardIcon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  margin-bottom: 6px;
+  flex-shrink: 0;
+}
+
+.deptCardName {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.deptCardDesc {
+  font-size: 10.5px;
+  color: var(--text2);
+  line-height: 1.5;
+}
+
+.deptCardBadge {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 4px;
+}
+
+.deptCardDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.emptyDept {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 32px 0;
+  font-size: 13px;
+  color: var(--text3);
+  font-family: "DM Sans", sans-serif;
+}
+
+/* ─── two-column layout ──────────────────────────────────────── */
+.twoCol {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 24px;
+  align-items: stretch;
+}
+
+.twoCol .section {
+  min-width: 0;
+  overflow-x: auto;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 0;
+}
+
+@media (max-width: 960px) {
+  .twoCol {
+    grid-template-columns: 1fr;
+  }
+  .twoCol .section {
+    display: block;
+  }
+}
+
+/* ─── table head ─────────────────────────────────────────────── */
+.tableHead {
+  background: var(--beige) !important;
+}
+
+.tableHeadCell {
+  color: var(--text3) !important;
+  font-family: "DM Sans", sans-serif !important;
+  font-weight: 600 !important;
+  font-size: 10px !important;
+  text-transform: uppercase !important;
+  letter-spacing: 1px !important;
+  border-bottom: 1px solid var(--border) !important;
+  padding: 12px 16px !important;
+  background: var(--beige) !important;
+}
+
+/* compact head */
+.compactHeadCell {
+  color: var(--text3) !important;
+  font-family: "DM Sans", sans-serif !important;
+  font-weight: 600 !important;
+  font-size: 9.5px !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.8px !important;
+  border-bottom: 1px solid var(--border) !important;
+  padding: 10px 10px !important;
+  background: var(--beige) !important;
+  white-space: nowrap;
+}
+
+/* ─── table rows ─────────────────────────────────────────────── */
+.tableRowEven {
+  background: #fff;
+  transition: background 0.15s;
+}
+.tableRowOdd {
+  background: var(--cream);
+  transition: background 0.15s;
+}
+.tableRowEven:hover,
+.tableRowOdd:hover {
+  background: var(--beige);
+}
+
+/* ─── table cells ────────────────────────────────────────────── */
+.tableCell {
+  color: var(--text2) !important;
+  font-family: "DM Sans", sans-serif !important;
+  font-size: 13px !important;
+  border-bottom: 1px solid var(--border) !important;
+  padding: 13px 16px !important;
+}
+
+.tableCellName {
+  color: var(--espresso) !important;
+  font-weight: 600 !important;
+  font-family: "DM Sans", sans-serif !important;
+  font-size: 13px !important;
+  border-bottom: 1px solid var(--border) !important;
+  padding: 13px 16px !important;
+}
+
+/* ─── compact table cells (inside twoCol) ───────────────────── */
+.compactCell {
+  color: var(--text2) !important;
+  font-family: "DM Sans", sans-serif !important;
+  font-size: 12px !important;
+  border-bottom: 1px solid var(--border) !important;
+  padding: 10px 10px !important;
+  white-space: nowrap;
+}
+
+.compactCellName {
+  color: var(--espresso) !important;
+  font-weight: 600 !important;
+  font-family: "DM Sans", sans-serif !important;
+  font-size: 12px !important;
+  border-bottom: 1px solid var(--border) !important;
+  padding: 20px 10px !important;
+  white-space: nowrap;
+}
+
+/* ─── cell content helpers ───────────────────────────────────── */
+.feesText {
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.timingBadge {
+  background: var(--beige);
+  border: 1px solid var(--border2);
+  border-radius: 7px;
+  padding: 3px 10px;
+  font-size: 12px;
+  color: var(--text2);
+  display: inline-block;
+}
+
+.deptBadge {
+  background: var(--beige2);
+  color: var(--text2);
+  border: 1px solid var(--beige3);
+  border-radius: 20px;
+  padding: 3px 12px;
+  font-size: 11px;
+  font-weight: 600;
+  display: inline-block;
+}
+
+/* ─── action buttons (full) ──────────────────────────────────── */
+.actionGroup {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.editBtn {
+  color: var(--blue) !important;
+  background: var(--blue-l) !important;
+  border: 1px solid rgba(59, 110, 165, 0.2) !important;
+  border-radius: 8px !important;
+  width: 32px !important;
+  height: 32px !important;
+  transition: background 0.15s !important;
+}
+.editBtn:hover {
+  background: #ddeaf6 !important;
+}
+
+.deleteBtn {
+  min-width: 0 !important;
+  width: 32px !important;
+  height: 32px !important;
+  padding: 0 !important;
+  color: var(--red) !important;
+  background: #fef2f2 !important;
+  border: 1px solid rgba(184, 92, 92, 0.2) !important;
+  border-radius: 8px !important;
+  transition: background 0.15s !important;
+}
+.deleteBtn:hover {
+  background: #fcdede !important;
+}
+
+/* compact action buttons */
+.compactActions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: nowrap;
+}
+
+.compactEditBtn {
+  color: var(--blue) !important;
+  background: var(--blue-l) !important;
+  border: 1px solid rgba(59, 110, 165, 0.22) !important;
+  border-radius: 7px !important;
+  width: 28px !important;
+  height: 28px !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  flex-shrink: 0;
+  transition: background 0.15s !important;
+}
+.compactEditBtn:hover {
+  background: #ddeaf6 !important;
+}
+
+.compactDeleteBtn {
+  color: var(--red) !important;
+  background: var(--red-l) !important;
+  border: 1px solid rgba(184, 92, 92, 0.22) !important;
+  border-radius: 7px !important;
+  width: 28px !important;
+  height: 28px !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  flex-shrink: 0;
+  transition: background 0.15s !important;
+}
+.compactDeleteBtn:hover {
+  background: #fcdede !important;
+}
+
+/* ─── empty state ────────────────────────────────────────────── */
+.emptyCell {
+  color: var(--text3) !important;
+  font-family: "DM Sans", sans-serif !important;
+  font-size: 13px !important;
+  padding: 48px 0 !important;
+  border-bottom: none !important;
+  background: #fff;
+  text-align: center;
+}
+
+/* ─── MUI Autocomplete overrides ─────────────────────────────── */
+.autocomplete .MuiOutlinedInput-root {
+  background: var(--cream);
+  border-radius: 10px;
+  color: var(--text);
+  font-size: 13px;
+  font-family: "DM Sans", sans-serif;
+}
+.autocomplete .MuiOutlinedInput-root fieldset {
+  border-color: var(--border2);
+}
+.autocomplete .MuiOutlinedInput-root:hover fieldset {
+  border-color: var(--accent2);
+}
+.autocomplete .MuiOutlinedInput-root.Mui-focused fieldset {
+  border-color: var(--accent2);
+  border-width: 1px;
+}
+.autocomplete .MuiInputLabel-root {
+  color: var(--text3);
+  font-family: "DM Sans", sans-serif;
+  font-size: 13px;
+}
+.autocomplete .MuiInputLabel-root.Mui-focused {
+  color: var(--accent);
+}
+.autocomplete .MuiSvgIcon-root,
+.autocomplete .MuiAutocomplete-clearIndicator {
+  color: var(--text3);
+}
+
+/* ─── admin profile section ──────────────────────────────────── */
+.profileSection {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+
+.profileCard {
+  padding: 20px 24px;
+}
+
+.profileTop {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 20px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+
+.profileTop::before {
+  content: "";
+  position: absolute;
+  top: -30px;
+  right: -30px;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse,
+    rgba(200, 118, 58, 0.06) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.profileMeta {
+  flex: 1;
+}
+
+.profileName {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--espresso);
+  margin-bottom: 3px;
+  line-height: 1.1;
+}
+
+.profileRole {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent2);
+  margin-bottom: 6px;
+}
+
+.profileBadge {
+  display: inline-block;
+  font-size: 10px;
+  color: var(--text3);
+  background: var(--beige);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 2px 10px;
+  font-family: "DM Sans", sans-serif;
+}
+
+.profileFields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.profileField {
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 14px;
+}
+
+.profileFieldLabel {
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text3);
+  font-weight: 600;
+  margin-bottom: 4px;
+  font-family: "DM Sans", sans-serif;
+}
+
+.profileFieldValue {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--espresso);
+  font-family: "DM Sans", sans-serif;
+}

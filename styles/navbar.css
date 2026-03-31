@@ -1,0 +1,59 @@
+/* NAVBAR */
+
+.navbar{
+  height:70px;
+  background:white;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:0 30px;
+  border-radius:12px;
+  box-shadow:0 6px 20px rgba(0,0,0,0.05);
+  margin-bottom:25px;
+  /* margin-left: 20px; */
+}
+
+
+/* LEFT */
+
+.navbar-left h3{
+  margin:0;
+  font-weight:600;
+  color:#1e40af;
+}
+
+
+/* RIGHT */
+
+.navbar-right{
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+
+
+/* ICONS */
+
+.nav-icon{
+  background:#f1f5f9 !important;
+}
+
+.nav-icon:hover{
+  background:#e2e8f0 !important;
+}
+
+
+/* PROFILE */
+
+.nav-profile{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding-left:10px;
+  border-left:1px solid #e5e7eb;
+}
+
+.nav-profile span{
+  font-size:14px;
+  font-weight:500;
+}

@@ -1,0 +1,242 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+:root {
+  --cream:    #FAF7F2;
+  --beige:    #F0EAE0;
+  --beige2:   #E8DFD0;
+  --beige3:   #D9CCBA;
+  --espresso: #2E1F13;
+  --accent:   #A0522D;
+  --accent2:  #C8763A;
+  --green:    #4A7C59;
+  --green-l:  #E8F2EC;
+  --green-d:  #2D5E3A;
+  --red:      #B85C5C;
+  --red-l:    #FEF2F2;
+  --border:   #E0D5C5;
+  --border2:  #CFC0A8;
+  --text:     #2E1F13;
+  --text2:    #7C6248;
+  --text3:    #B0967A;
+  --blue:     #3B6EA5;
+  --blue-l:   #EEF3FB;
+}
+
+.wrapper { background: var(--cream); min-height: 100vh; padding: 32px; font-family: 'DM Sans', sans-serif; }
+.card { background: #fff; border: 1px solid var(--border); border-radius: 18px; overflow: hidden; }
+
+/* ─── header ─────────────────────────────────────────────────── */
+.header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 22px 28px; border-bottom: 1px solid var(--border);
+  background: var(--beige); flex-wrap: wrap; gap: 12px;
+}
+
+.title {
+  font-family: 'Cormorant Garamond', serif !important;
+  font-size: 26px !important; font-weight: 700 !important;
+  color: var(--espresso) !important; letter-spacing: -0.3px;
+  line-height: 1 !important; margin: 0 0 4px !important;
+}
+
+.subtitle { font-size: 12px !important; color: var(--text3) !important; margin: 0 !important; }
+
+.addBtn {
+  background: linear-gradient(135deg, #C8763A, #A0522D) !important;
+  color: #FAF7F2 !important; font-family: 'DM Sans', sans-serif !important;
+  font-size: 13px !important; font-weight: 600 !important;
+  padding: 9px 20px !important; border-radius: 10px !important;
+  text-transform: none !important; box-shadow: 0 2px 12px rgba(160,82,45,0.22) !important;
+  transition: opacity 0.15s !important;
+}
+.addBtn:hover { opacity: 0.90 !important; }
+
+/* ─── search row ─────────────────────────────────────────────── */
+.searchRow { padding: 18px 28px; border-bottom: 1px solid var(--border); background: #fff; }
+
+/* ─── table ──────────────────────────────────────────────────── */
+.tableContainer { border-radius: 0 !important; box-shadow: none !important; background: #fff !important; }
+.tableHead { background: var(--beige) !important; }
+
+.tableHeadCell {
+  color: var(--text3) !important; font-family: 'DM Sans', sans-serif !important;
+  font-weight: 600 !important; font-size: 10px !important;
+  text-transform: uppercase !important; letter-spacing: 1px !important;
+  border-bottom: 1px solid var(--border) !important;
+  padding: 12px 20px !important; background: var(--beige) !important;
+}
+
+.tableRow { transition: background 0.15s !important; }
+.tableRow:hover { background: var(--beige) !important; }
+
+.tableCell {
+  color: var(--text2) !important; font-family: 'DM Sans', sans-serif !important;
+  font-size: 13px !important; border-bottom: 1px solid var(--border) !important;
+  padding: 14px 20px !important;
+}
+
+.doctorName { font-size: 13px; font-weight: 600; color: var(--espresso); margin: 0; }
+
+.deptChip {
+  background: var(--beige2) !important; color: var(--accent) !important;
+  border: 1px solid var(--beige3) !important;
+  font-size: 11px !important; font-weight: 600 !important;
+  font-family: 'DM Sans', sans-serif !important; height: 24px !important;
+}
+
+.timing {
+  display: inline-block; background: var(--beige); border: 1px solid var(--border2);
+  border-radius: 7px; padding: 3px 10px; font-size: 12px; color: var(--text2);
+}
+
+.fees { font-weight: 700 !important; color: var(--accent) !important; font-size: 13px !important; }
+
+/* ─── action buttons ─────────────────────────────────────────── */
+.actions { display: flex; gap: 6px; align-items: center; }
+
+.viewBtn { width: 32px !important; height: 32px !important; border-radius: 8px !important; color: var(--green) !important; background: var(--green-l) !important; border: 1px solid rgba(74,124,89,0.22) !important; transition: background 0.15s !important; }
+.viewBtn:hover { background: #D4EAD9 !important; }
+
+.editBtn { width: 32px !important; height: 32px !important; border-radius: 8px !important; color: var(--blue) !important; background: var(--blue-l) !important; border: 1px solid rgba(59,110,165,0.22) !important; transition: background 0.15s !important; }
+.editBtn:hover { background: #DDEAF6 !important; }
+
+.deleteBtn { width: 32px !important; height: 32px !important; border-radius: 8px !important; color: var(--red) !important; background: var(--red-l) !important; border: 1px solid rgba(184,92,92,0.22) !important; transition: background 0.15s !important; }
+.deleteBtn:hover { background: #FCDEDE !important; }
+
+/* ─── empty state ────────────────────────────────────────────── */
+.emptyState { padding: 60px 24px; text-align: center; background: #fff; }
+.emptyTitle { font-family: 'Cormorant Garamond', serif !important; font-size: 22px !important; font-weight: 700 !important; color: var(--espresso) !important; margin-bottom: 8px !important; }
+.emptyDesc  { font-size: 13px !important; color: var(--text3) !important; }
+
+/* ─── pagination ─────────────────────────────────────────────── */
+.pagination {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 24px; border-top: 1px solid var(--border);
+  background: var(--beige); flex-wrap: wrap; gap: 12px;
+}
+
+.paginationInfo { font-size: 12px; font-weight: 500; color: var(--text3); font-family: 'DM Sans', sans-serif; white-space: nowrap; }
+.paginationControls { display: flex; align-items: center; gap: 6px; }
+.pageNumbers { display: flex; align-items: center; gap: 4px; }
+
+.pageBtn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+  height: 34px; min-width: 34px; padding: 0 10px; border-radius: 9px;
+  border: 1px solid var(--border2); background: #fff; color: var(--text2);
+  font-size: 12px; font-weight: 600; font-family: 'DM Sans', sans-serif;
+  cursor: pointer; transition: background 0.15s, color 0.15s, border-color 0.15s; white-space: nowrap;
+}
+.pageBtn:hover:not(:disabled) { background: var(--beige2); border-color: var(--accent2); color: var(--espresso); }
+.pageBtnActive { background: linear-gradient(135deg,#C8763A,#A0522D) !important; color: #FAF7F2 !important; border-color: transparent !important; box-shadow: 0 2px 8px rgba(160,82,45,0.25); }
+.pageBtnNav { padding: 0 14px; gap: 4px; }
+.pageBtn:disabled { opacity: 0.38; cursor: not-allowed; background: #fff; color: var(--text3); border-color: var(--border); }
+.pageEllipsis { font-size: 13px; color: var(--text3); font-family: 'DM Sans', sans-serif; padding: 0 3px; user-select: none; }
+
+/* ─── VIEW DOCTOR MODAL ──────────────────────────────────────── */
+.viewModalBanner {
+  height: 70px;
+  background: linear-gradient(135deg, #C8763A 0%, #7C3A14 60%, #2E1F13 100%);
+  position: relative;
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 12px 12px 0;
+}
+
+.viewModalClose {
+  color: rgba(255,255,255,0.75) !important;
+  transition: color 0.15s !important;
+}
+.viewModalClose:hover { color: #fff !important; }
+
+.viewModalContent {
+  padding: 0 28px 28px !important;
+  background: #fff !important;
+  position: relative;
+}
+
+.viewAvatarWrap {
+  display: flex;
+  justify-content: center;
+  margin-top: -36px;
+  margin-bottom: 14px;
+  position: relative;
+  z-index: 1;
+}
+
+.viewName {
+  font-family: 'Cormorant Garamond', serif !important;
+  font-size: 22px !important; font-weight: 700 !important;
+  color: var(--espresso) !important; text-align: center;
+  margin-bottom: 4px !important;
+}
+
+.viewSpec {
+  font-size: 12px !important; color: var(--text3) !important;
+  text-align: center; margin-bottom: 0 !important;
+}
+
+.viewGrid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 12px; margin-bottom: 20px;
+}
+
+.viewField {
+  display: flex; align-items: flex-start; gap: 10px;
+  background: var(--cream); border: 1px solid var(--border);
+  border-radius: 10px; padding: 11px 14px;
+}
+
+.viewFieldIcon {
+  width: 30px; height: 30px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+
+.viewFieldLabel {
+  font-size: 9px; text-transform: uppercase; letter-spacing: 1px;
+  color: var(--text3); font-weight: 600; margin-bottom: 3px;
+}
+
+.viewFieldValue {
+  font-size: 12.5px; font-weight: 600; color: var(--espresso);
+}
+
+.viewCloseBtn {
+  background: var(--beige) !important; color: var(--text2) !important;
+  border: 1px solid var(--border2) !important; border-radius: 10px !important;
+  font-family: 'DM Sans', sans-serif !important; font-size: 13px !important;
+  font-weight: 600 !important; text-transform: none !important;
+  padding: 9px !important; transition: background 0.15s !important;
+}
+.viewCloseBtn:hover { background: var(--beige2) !important; }
+
+/* ─── standard modals ────────────────────────────────────────── */
+.dialogPaper { background: #fff !important; border-radius: 16px !important; border: 1px solid var(--border) !important; }
+
+.dialogTitle {
+  font-family: 'Cormorant Garamond', serif !important; font-size: 20px !important;
+  font-weight: 700 !important; color: var(--espresso) !important;
+  border-bottom: 1px solid var(--border) !important; padding: 18px 22px !important;
+  display: flex; align-items: center; justify-content: space-between;
+}
+
+.dialogContent { padding: 22px !important; background: var(--cream) !important; }
+.dialogCloseBtn { color: var(--text3) !important; }
+.dialogCloseBtn:hover { color: var(--espresso) !important; }
+
+/* ─── MUI overrides ──────────────────────────────────────────── */
+.autocomplete .MuiOutlinedInput-root,
+.selectControl .MuiOutlinedInput-root { background: var(--cream); border-radius: 10px; color: var(--text); font-size: 13px; font-family: 'DM Sans', sans-serif; }
+.autocomplete .MuiOutlinedInput-root fieldset,
+.selectControl .MuiOutlinedInput-root fieldset { border-color: var(--border2); }
+.autocomplete .MuiOutlinedInput-root:hover fieldset,
+.selectControl .MuiOutlinedInput-root:hover fieldset { border-color: var(--accent2); }
+.autocomplete .MuiOutlinedInput-root.Mui-focused fieldset,
+.selectControl .MuiOutlinedInput-root.Mui-focused fieldset { border-color: var(--accent2); border-width: 1px; }
+.autocomplete .MuiInputLabel-root,
+.selectControl .MuiInputLabel-root { color: var(--text3); font-family: 'DM Sans', sans-serif; font-size: 13px; }
+.autocomplete .MuiInputLabel-root.Mui-focused,
+.selectControl .MuiInputLabel-root.Mui-focused { color: var(--accent); }
+.autocomplete .MuiSvgIcon-root { color: var(--text3); }

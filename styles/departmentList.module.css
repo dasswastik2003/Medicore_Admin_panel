@@ -1,0 +1,322 @@
+/* ─── fonts ─────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+/* ─── tokens ─────────────────────────────────────────────────── */
+:root {
+  --cream:    #FAF7F2;
+  --beige:    #F0EAE0;
+  --beige2:   #E8DFD0;
+  --beige3:   #D9CCBA;
+  --espresso: #2E1F13;
+  --accent:   #A0522D;
+  --accent2:  #C8763A;
+  --green:    #4A7C59;
+  --green-l:  #E8F2EC;
+  --green-d:  #2D5E3A;
+  --red:      #B85C5C;
+  --red-l:    #FEF2F2;
+  --red-d:    #7F1D1D;
+  --border:   #E0D5C5;
+  --border2:  #CFC0A8;
+  --text:     #2E1F13;
+  --text2:    #7C6248;
+  --text3:    #B0967A;
+  --blue:     #3B6EA5;
+  --blue-l:   #EEF3FB;
+}
+
+/* ─── page wrapper ───────────────────────────────────────────── */
+.wrapper {
+  background: var(--cream);
+  min-height: 100vh;
+  padding: 32px;
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* ─── page header ────────────────────────────────────────────── */
+.pageHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.pageTitle {
+  font-family: 'Cormorant Garamond', serif !important;
+  font-size: 28px !important;
+  font-weight: 700 !important;
+  color: var(--espresso) !important;
+  letter-spacing: -0.3px;
+  line-height: 1 !important;
+  margin: 0 0 5px !important;
+}
+
+.pageSubtitle {
+  font-size: 13px !important;
+  color: var(--text3) !important;
+  margin: 0 !important;
+}
+
+.addBtn {
+  background: linear-gradient(135deg, #C8763A, #A0522D) !important;
+  color: #FAF7F2 !important;
+  font-family: 'DM Sans', sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  padding: 9px 20px !important;
+  border-radius: 10px !important;
+  text-transform: none !important;
+  box-shadow: 0 2px 12px rgba(160,82,45,0.25) !important;
+  border: none !important;
+  transition: opacity 0.15s !important;
+}
+
+.addBtn:hover {
+  opacity: 0.90 !important;
+  box-shadow: 0 4px 18px rgba(160,82,45,0.35) !important;
+}
+
+/* ─── search bar ─────────────────────────────────────────────── */
+.searchWrap {
+  margin-bottom: 28px;
+}
+
+/* ─── department cards grid ──────────────────────────────────── */
+.cardGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+/* ─── individual dept card ───────────────────────────────────── */
+.deptCard {
+  background: #fff !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 16px !important;
+  overflow: hidden;
+  /* width: 70%; */
+  transition: transform 0.18s, box-shadow 0.18s !important;
+  box-shadow: none !important;
+}
+
+.deptCard:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 28px rgba(46,31,19,0.10) !important;
+}
+
+.deptCardInner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 26px 22px 22px;
+  text-align: center;
+}
+
+/* top accent bar per card */
+.deptCard::before {
+  content: '';
+  display: block;
+  height: 3px;
+  background: linear-gradient(90deg, #C8763A, #A0522D);
+  border-radius: 16px 16px 0 0;
+}
+
+/* icon */
+.deptIcon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: var(--beige);
+  border: 1px solid var(--border2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+
+/* status chip */
+.deptStatus {
+  background: var(--green-l) !important;
+  color: var(--green-d) !important;
+  border: 1px solid rgba(74,124,89,0.25) !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  font-family: 'DM Sans', sans-serif !important;
+  height: 22px !important;
+  margin-bottom: 12px !important;
+}
+
+/* dept name */
+.deptTitle {
+  font-family: 'Cormorant Garamond', serif !important;
+  font-size: 20px !important;
+  font-weight: 700 !important;
+  color: var(--espresso) !important;
+  margin-bottom: 6px !important;
+  line-height: 1.2 !important;
+}
+
+/* dept description */
+.deptDesc {
+  font-size: 12px !important;
+  color: var(--text3) !important;
+  line-height: 1.6 !important;
+  margin-bottom: 18px !important;
+  min-height: 36px;
+}
+
+/* action buttons row */
+.deptActions {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.btnEdit {
+  flex: 1;
+  font-family: 'DM Sans', sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  padding: 7px 12px !important;
+  border-radius: 9px !important;
+  text-transform: none !important;
+  background: #FDF0E6 !important;
+  color: var(--accent) !important;
+  border: 1px solid #E8C9A8 !important;
+  transition: background 0.15s !important;
+}
+
+.btnEdit:hover {
+  background: #FAE4D0 !important;
+}
+
+.btnView {
+  flex: 1;
+  font-family: 'DM Sans', sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  padding: 7px 12px !important;
+  border-radius: 9px !important;
+  text-transform: none !important;
+  background: var(--blue-l) !important;
+  color: var(--blue) !important;
+  border: 1px solid rgba(59,110,165,0.22) !important;
+  transition: background 0.15s !important;
+}
+
+.btnView:hover {
+  background: #DDEAF6 !important;
+}
+
+.btnDelete {
+  width: 100% !important;
+  font-family: 'DM Sans', sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  padding: 7px 12px !important;
+  border-radius: 9px !important;
+  text-transform: none !important;
+  background: var(--red-l) !important;
+  color: var(--red) !important;
+  border: 1px solid rgba(184,92,92,0.22) !important;
+  transition: background 0.15s !important;
+}
+
+.btnDelete:hover {
+  background: #FCDEDE !important;
+}
+
+/* ─── empty state ────────────────────────────────────────────── */
+.emptyState {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 60px 24px;
+  text-align: center;
+  grid-column: 1 / -1;
+}
+
+.emptyTitle {
+  font-family: 'Cormorant Garamond', serif !important;
+  font-size: 22px !important;
+  font-weight: 700 !important;
+  color: var(--espresso) !important;
+  margin-bottom: 8px !important;
+}
+
+.emptyDesc {
+  font-size: 13px !important;
+  color: var(--text3) !important;
+}
+
+/* ─── Dialog / Modal ─────────────────────────────────────────── */
+.dialogPaper {
+  background: #fff !important;
+  border-radius: 16px !important;
+  border: 1px solid var(--border) !important;
+  font-family: 'DM Sans', sans-serif !important;
+}
+
+.dialogTitle {
+  font-family: 'Cormorant Garamond', serif !important;
+  font-size: 20px !important;
+  font-weight: 700 !important;
+  color: var(--espresso) !important;
+  border-bottom: 1px solid var(--border) !important;
+  padding: 18px 22px !important;
+}
+
+.dialogCloseBtn {
+  color: var(--text3) !important;
+  transition: color 0.15s !important;
+}
+
+.dialogCloseBtn:hover {
+  color: var(--espresso) !important;
+}
+
+.dialogContent {
+  padding: 22px !important;
+  background: var(--cream) !important;
+}
+
+/* ─── MUI Autocomplete / TextField overrides ─────────────────── */
+.autocomplete .MuiOutlinedInput-root {
+  background: #fff;
+  border-radius: 10px;
+  color: var(--text);
+  font-size: 13px;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.autocomplete .MuiOutlinedInput-root fieldset {
+  border-color: var(--border2);
+}
+
+.autocomplete .MuiOutlinedInput-root:hover fieldset {
+  border-color: var(--accent2);
+}
+
+.autocomplete .MuiOutlinedInput-root.Mui-focused fieldset {
+  border-color: var(--accent2);
+  border-width: 1px;
+}
+
+.autocomplete .MuiInputLabel-root,
+.autocomplete .MuiInputBase-input::placeholder {
+  color: var(--text3);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+}
+
+.autocomplete .MuiInputLabel-root.Mui-focused {
+  color: var(--accent);
+}
+
+.autocomplete .MuiSvgIcon-root {
+  color: var(--text3);
+}

@@ -1,0 +1,124 @@
+/* ─────────────────────────────────────────────────────────────
+   skeleton.module.css
+   Shared shimmer skeleton — beige palette
+   Import in any page: import sk from "@/styles/skeleton.module.css"
+──────────────────────────────────────────────────────────── */
+
+@keyframes shimmer {
+  0%   { background-position: -700px 0; }
+  100% { background-position:  700px 0; }
+}
+
+/* ── base shimmer block ── */
+.bone {
+  display: inline-block;
+  background: linear-gradient(
+    90deg,
+    #EDE5D8 25%,
+    #F7F0E8 50%,
+    #EDE5D8 75%
+  );
+  background-size: 700px 100%;
+  animation: shimmer 1.5s infinite linear;
+  border-radius: 6px;
+}
+
+/* ── shape modifiers ── */
+.circle  { border-radius: 50%  !important; }
+.pill    { border-radius: 20px !important; }
+.rounded { border-radius: 12px !important; }
+.square  { border-radius: 4px  !important; }
+
+/* ── height presets ── */
+.h8  { height: 8px;  }
+.h10 { height: 10px; }
+.h12 { height: 12px; }
+.h14 { height: 14px; }
+.h18 { height: 18px; }
+.h22 { height: 22px; }
+.h28 { height: 28px; }
+.h32 { height: 32px; }
+.h40 { height: 40px; }
+.h48 { height: 48px; }
+.h64 { height: 64px; }
+.h80 { height: 80px; }
+
+/* ── width presets ── */
+.w16  { width: 16px;  }
+.w24  { width: 24px;  }
+.w32  { width: 32px;  }
+.w48  { width: 48px;  }
+.w64  { width: 64px;  }
+.w80  { width: 80px;  }
+.w20p { width: 20%; }
+.w30p { width: 30%; }
+.w40p { width: 40%; }
+.w50p { width: 50%; }
+.w60p { width: 60%; }
+.w70p { width: 70%; }
+.w80p { width: 80%; }
+.w100 { width: 100%; }
+
+/* ── layout helpers ── */
+.block  { display: block;  }
+.flex   { display: flex; align-items: center; }
+.gap6   { gap: 6px;  }
+.gap8   { gap: 8px;  }
+.gap10  { gap: 10px; }
+.gap12  { gap: 12px; }
+.mb4    { margin-bottom: 4px;  }
+.mb6    { margin-bottom: 6px;  }
+.mb8    { margin-bottom: 8px;  }
+.mb10   { margin-bottom: 10px; }
+.mb12   { margin-bottom: 12px; }
+.mb16   { margin-bottom: 16px; }
+
+/* ── pre-built composite skeletons ── */
+
+/* stat / kpi card */
+.kpiCard {
+  background: #fff;
+  border: 1px solid #E0D5C5;
+  border-radius: 14px;
+  padding: 16px 18px;
+  flex: 1;
+  min-width: 180px;
+  position: relative;
+  overflow: hidden;
+}
+
+.kpiCard::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: #EDE5D8;
+  border-radius: 14px 14px 0 0;
+}
+
+/* table row — apply to <TableRow> */
+.tableRow td {
+  padding: 13px 16px !important;
+  border-bottom: 1px solid #E0D5C5 !important;
+}
+
+/* department card */
+.deptCard {
+  background: #fff;
+  border: 1px solid #E0D5C5;
+  border-radius: 16px;
+  padding: 26px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  min-height: 220px;
+}
+
+/* section wrapper for multiple skeleton rows */
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}

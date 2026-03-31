@@ -1,0 +1,251 @@
+/* ─── fonts ─────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+/* ─── tokens ─────────────────────────────────────────────────── */
+:root {
+  --cream:    #FAF7F2;
+  --beige:    #F0EAE0;
+  --beige2:   #E8DFD0;
+  --beige3:   #D9CCBA;
+  --espresso: #2E1F13;
+  --accent:   #A0522D;
+  --accent2:  #C8763A;
+  --green:    #4A7C59;
+  --green-l:  #E8F2EC;
+  --red:      #B85C5C;
+  --border:   #E0D5C5;
+  --text:     #2E1F13;
+  --text2:    #7C6248;
+  --text3:    #B0967A;
+  --blue:     #3B6EA5;
+  --blue-l:   #EEF3FB;
+}
+
+/* ─── root layout ────────────────────────────────────────────── */
+.dashboard {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--cream);
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* ─── sidebar ────────────────────────────────────────────────── */
+.sidebar {
+  width: 230px;
+  flex-shrink: 0;
+  height: 100vh;
+  background: var(--espresso);
+  display: flex;
+  flex-direction: column;
+  padding: 22px 0 18px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  position: relative;
+}
+
+.sidebar::after {
+  content: '';
+  position: absolute;
+  bottom: -80px;
+  right: -80px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(200,118,58,0.13) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.sidebarInner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* ─── logo ───────────────────────────────────────────────────── */
+.logoWrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 20px 20px;
+  border-bottom: 0.5px solid rgba(255,255,255,0.08);
+  margin-bottom: 14px;
+}
+
+.logoMark {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #C8763A, #A0522D);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FAF7F2;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.logoText {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: #FAF7F2;
+  letter-spacing: -0.3px;
+  line-height: 1;
+}
+
+.logoText span {
+  color: #C8763A;
+}
+
+/* ─── section title ──────────────────────────────────────────── */
+.menuTitle {
+  font-size: 8.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: rgba(255,255,255,0.25);
+  padding: 12px 20px 5px;
+  margin: 0;
+}
+
+/* ─── nav ────────────────────────────────────────────────────── */
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0 10px;
+}
+
+.navLink {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: rgba(250,247,242,0.50);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+  border: 0.5px solid transparent;
+}
+
+.navLink:hover {
+  background: rgba(200,118,58,0.10);
+  color: rgba(250,247,242,0.85);
+}
+
+.navLinkActive {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #FAF7F2;
+  text-decoration: none;
+  cursor: pointer;
+  background: linear-gradient(135deg, rgba(200,118,58,0.22), rgba(160,82,45,0.18));
+  border: 0.5px solid rgba(200,118,58,0.30);
+  transition: background 0.15s;
+}
+
+.navBadge {
+  margin-left: auto;
+  background: rgba(200,118,58,0.25);
+  color: #C8763A;
+  font-size: 8.5px;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 20px;
+  border: 0.5px solid rgba(200,118,58,0.35);
+}
+
+.divider {
+  height: 0.5px;
+  background: rgba(255,255,255,0.07);
+  margin: 8px 14px;
+}
+
+/* ─── logout ─────────────────────────────────────────────────── */
+.logoutBtn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  font-size: 12.5px;
+  font-weight: 600;
+  font-family: 'DM Sans', sans-serif;
+  color: rgba(184,92,92,0.75);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+  transition: background 0.15s, color 0.15s;
+}
+
+.logoutBtn:hover {
+  background: rgba(184,92,92,0.10);
+  color: #B85C5C;
+}
+
+/* ─── footer ─────────────────────────────────────────────────── */
+.sidebarFooter {
+  margin-top: auto;
+  padding: 14px 12px 0;
+  border-top: 0.5px solid rgba(255,255,255,0.07);
+}
+
+.adminCard {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255,255,255,0.05);
+  border: 0.5px solid rgba(255,255,255,0.10);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.adminCard img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(200,118,58,0.40);
+  flex-shrink: 0;
+  object-fit: cover;
+}
+
+.adminName {
+  font-size: 11px;
+  font-weight: 600;
+  color: #FAF7F2;
+  margin: 0 0 2px;
+}
+
+.adminRole {
+  font-size: 9px;
+  color: rgba(250,247,242,0.38);
+  margin: 0;
+}
+
+/* ─── main ───────────────────────────────────────────────────── */
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--cream);
+}
+
+.main > :last-child {
+  flex: 1;
+  overflow-y: auto;
+}
